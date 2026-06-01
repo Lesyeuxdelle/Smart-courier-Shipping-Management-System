@@ -1,0 +1,13 @@
+SHIPCO MANAGEMENT RECEIPT
+===========================
+
+Order ID: 1
+Customer: zara dara
+Recipient: rana hassan
+Store: sulaymaniyah main branch
+Order Date: 2025-01-10
+Total Weight: 2.5 kg
+Total Cost: 45000.0 IQD
+Order Status: delivered
+
+Thank you for using ShipCo Management.

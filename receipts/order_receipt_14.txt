@@ -1,0 +1,13 @@
+SHIPCO MANAGEMENT RECEIPT
+===========================
+
+Order ID: 14
+Customer: saide adler
+Recipient: saide adler
+Store: USA Branch
+Order Date: 2026-05-04
+Total Weight: 5.0 kg
+Total Cost: 55.0 USD
+Order Status: processing
+
+Thank you for using ShipCo Management.

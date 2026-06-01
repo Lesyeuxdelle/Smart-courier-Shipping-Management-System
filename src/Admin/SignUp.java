@@ -1,22 +1,39 @@
 
-package ShippingManagement;
+package Admin;
 
+import Admin.Signin;
+import Admin.MainWindow;
 import java.awt.Color;
 import javax.swing.JOptionPane;
+import models.UserAccount;
 
-/**
- *
- * @author MSI
- */
 public class SignUp extends javax.swing.JFrame {
 
-    /**
-     * Creates new form SignUp
-     */
+ 
+
+
+
+
     public SignUp() {
         initComponents();
+     
         bg.add(m);
-        bg.add(fm);
+        bg.add(fm);    
+ addHover(signup);
+addHover(signin);
+addFocusGlow(fn);
+addFocusGlow(ln);
+addFocusGlow(email);
+addFocusGlow(phone);
+addFocusGlow(pass);
+styleField(fn);
+styleField(ln);
+styleField(email);
+styleField(phone);
+styleField(pass);
+signup.setBackground(new java.awt.Color(127, 119, 221));
+
+      
     }
 
     /**
@@ -29,13 +46,14 @@ public class SignUp extends javax.swing.JFrame {
     private void initComponents() {
 
         bg = new javax.swing.ButtonGroup();
+        jScrollBar1 = new javax.swing.JScrollBar();
         jPanel3 = new javax.swing.JPanel();
         left = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jLabel11 = new javax.swing.JLabel();
         jLabel12 = new javax.swing.JLabel();
         jLabel13 = new javax.swing.JLabel();
-        jLabel14 = new javax.swing.JLabel();
+        jLabel16 = new javax.swing.JLabel();
         right = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
@@ -50,25 +68,25 @@ public class SignUp extends javax.swing.JFrame {
         m = new javax.swing.JRadioButton();
         fm = new javax.swing.JRadioButton();
         jLabel9 = new javax.swing.JLabel();
+        pass = new javax.swing.JPasswordField();
+        showpass = new javax.swing.JCheckBox();
+        jLabel14 = new javax.swing.JLabel();
+        jComboBox1 = new javax.swing.JComboBox<>();
         signup = new javax.swing.JButton();
         jLabel10 = new javax.swing.JLabel();
         agree = new javax.swing.JCheckBox();
-        pass = new javax.swing.JPasswordField();
-        showpass = new javax.swing.JCheckBox();
-        dark_light = new javax.swing.JToggleButton();
-        jLabel8 = new javax.swing.JLabel();
         signin = new javax.swing.JButton();
+        jLabel8 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("SignUp");
         setBackground(new java.awt.Color(255, 255, 255));
-        setPreferredSize(new java.awt.Dimension(890, 570));
 
-        jPanel3.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel3.setBackground(new java.awt.Color(24, 24, 24));
         jPanel3.setPreferredSize(new java.awt.Dimension(800, 700));
         jPanel3.setLayout(null);
 
-        left.setBackground(new java.awt.Color(130, 20, 20));
+        left.setBackground(new java.awt.Color(15, 23, 42));
         left.setPreferredSize(new java.awt.Dimension(400, 500));
 
         jLabel1.setFont(new java.awt.Font("Segoe UI Black", 0, 20)); // NOI18N
@@ -83,10 +101,10 @@ public class SignUp extends javax.swing.JFrame {
         jLabel12.setForeground(new java.awt.Color(255, 255, 204));
         jLabel12.setText("Leading Brands!");
 
-        jLabel13.setText("copyright © EF Shipping All rights reserved");
+        jLabel13.setBackground(new java.awt.Color(204, 204, 204));
+        jLabel13.setText("copyright © ShipCo All rights reserved");
 
-        jLabel14.setFont(new java.awt.Font("Segoe UI Black", 0, 36)); // NOI18N
-        jLabel14.setText("LOGO");
+        jLabel16.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/ShipCoLogo - Copy.png"))); // NOI18N
 
         javax.swing.GroupLayout leftLayout = new javax.swing.GroupLayout(left);
         left.setLayout(leftLayout);
@@ -94,57 +112,56 @@ public class SignUp extends javax.swing.JFrame {
             leftLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(leftLayout.createSequentialGroup()
                 .addGroup(leftLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabel12, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel13, javax.swing.GroupLayout.PREFERRED_SIZE, 204, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(leftLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                         .addGroup(leftLayout.createSequentialGroup()
                             .addGap(110, 110, 110)
                             .addComponent(jLabel1))
                         .addGroup(leftLayout.createSequentialGroup()
-                            .addGap(86, 86, 86)
-                            .addComponent(jLabel11))))
-                .addContainerGap(110, Short.MAX_VALUE))
-            .addGroup(leftLayout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
-                .addComponent(jLabel13, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(leftLayout.createSequentialGroup()
-                .addGap(116, 116, 116)
-                .addComponent(jLabel14)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addGap(64, 64, 64)
+                            .addComponent(jLabel16, javax.swing.GroupLayout.PREFERRED_SIZE, 219, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(leftLayout.createSequentialGroup()
+                            .addGap(103, 103, 103)
+                            .addGroup(leftLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addGroup(leftLayout.createSequentialGroup()
+                                    .addGap(6, 6, 6)
+                                    .addComponent(jLabel12, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addComponent(jLabel11)))))
+                .addContainerGap(87, Short.MAX_VALUE))
         );
         leftLayout.setVerticalGroup(
             leftLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(leftLayout.createSequentialGroup()
                 .addGap(41, 41, 41)
                 .addComponent(jLabel1)
-                .addGap(34, 34, 34)
+                .addGap(64, 64, 64)
+                .addComponent(jLabel16, javax.swing.GroupLayout.PREFERRED_SIZE, 172, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 62, Short.MAX_VALUE)
                 .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel12)
-                .addGap(90, 90, 90)
-                .addComponent(jLabel14)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 136, Short.MAX_VALUE)
+                .addGap(70, 70, 70)
                 .addComponent(jLabel13)
-                .addGap(77, 77, 77))
+                .addGap(61, 61, 61))
         );
 
         jPanel3.add(left);
-        left.setBounds(0, 0, 360, 530);
+        left.setBounds(0, 0, 370, 580);
 
-        right.setBackground(new java.awt.Color(255, 255, 255));
+        right.setBackground(new java.awt.Color(24, 24, 24));
         right.setPreferredSize(new java.awt.Dimension(400, 500));
 
         jLabel2.setFont(new java.awt.Font("Segoe UI Black", 0, 20)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(130, 20, 20));
+        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
         jLabel2.setText("Create your account");
 
         jLabel3.setBackground(new java.awt.Color(255, 255, 255));
         jLabel3.setFont(new java.awt.Font("Segoe UI Emoji", 0, 13)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel3.setForeground(new java.awt.Color(160, 160, 160));
         jLabel3.setText("First name");
 
         jLabel4.setFont(new java.awt.Font("Segoe UI Emoji", 0, 13)); // NOI18N
-        jLabel4.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel4.setForeground(new java.awt.Color(160, 160, 160));
         jLabel4.setText("Last name");
 
         ln.addActionListener(new java.awt.event.ActionListener() {
@@ -154,11 +171,11 @@ public class SignUp extends javax.swing.JFrame {
         });
 
         jLabel5.setFont(new java.awt.Font("Segoe UI Emoji", 0, 13)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel5.setForeground(new java.awt.Color(160, 160, 160));
         jLabel5.setText("Email");
 
         jLabel6.setFont(new java.awt.Font("Segoe UI Emoji", 0, 13)); // NOI18N
-        jLabel6.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel6.setForeground(new java.awt.Color(160, 160, 160));
         jLabel6.setText("Phone");
 
         phone.addActionListener(new java.awt.event.ActionListener() {
@@ -168,22 +185,36 @@ public class SignUp extends javax.swing.JFrame {
         });
 
         jLabel7.setFont(new java.awt.Font("Segoe UI Emoji", 0, 13)); // NOI18N
-        jLabel7.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel7.setForeground(new java.awt.Color(160, 160, 160));
         jLabel7.setText("Password");
 
         m.setFont(new java.awt.Font("Segoe UI Emoji", 0, 13)); // NOI18N
-        m.setForeground(new java.awt.Color(0, 0, 0));
+        m.setForeground(new java.awt.Color(160, 160, 160));
         m.setText("Male");
 
         fm.setFont(new java.awt.Font("Segoe UI Emoji", 0, 13)); // NOI18N
-        fm.setForeground(new java.awt.Color(0, 0, 0));
+        fm.setForeground(new java.awt.Color(160, 160, 160));
         fm.setText("Female");
 
         jLabel9.setFont(new java.awt.Font("Segoe UI Emoji", 0, 13)); // NOI18N
-        jLabel9.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel9.setForeground(new java.awt.Color(160, 160, 160));
         jLabel9.setText("Gender");
 
-        signup.setBackground(new java.awt.Color(130, 20, 20));
+        showpass.setFont(new java.awt.Font("Segoe UI Emoji", 0, 13)); // NOI18N
+        showpass.setForeground(new java.awt.Color(160, 160, 160));
+        showpass.setText("Show Password");
+        showpass.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                showpassActionPerformed(evt);
+            }
+        });
+
+        jLabel14.setForeground(new java.awt.Color(160, 160, 160));
+        jLabel14.setText("Choose Role");
+
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "SuperAdmin", "Admin" }));
+
+        signup.setBackground(new java.awt.Color(127, 119, 221));
         signup.setFont(new java.awt.Font("Segoe UI Emoji", 0, 13)); // NOI18N
         signup.setForeground(new java.awt.Color(255, 255, 204));
         signup.setText("Sign Up");
@@ -195,12 +226,11 @@ public class SignUp extends javax.swing.JFrame {
         });
 
         jLabel10.setFont(new java.awt.Font("Segoe UI Emoji", 0, 13)); // NOI18N
-        jLabel10.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel10.setForeground(new java.awt.Color(160, 160, 160));
         jLabel10.setText("Agree with our Terms and Conditions?");
 
-        agree.setBackground(new java.awt.Color(255, 255, 255));
         agree.setFont(new java.awt.Font("Segoe UI Emoji", 0, 13)); // NOI18N
-        agree.setForeground(new java.awt.Color(0, 0, 0));
+        agree.setForeground(new java.awt.Color(160, 160, 160));
         agree.setText("Yes, Agree");
         agree.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -208,21 +238,19 @@ public class SignUp extends javax.swing.JFrame {
             }
         });
 
-        showpass.setFont(new java.awt.Font("Segoe UI Emoji", 0, 13)); // NOI18N
-        showpass.setForeground(new java.awt.Color(0, 0, 0));
-        showpass.setText("Show Password");
-        showpass.addActionListener(new java.awt.event.ActionListener() {
+        signin.setBackground(new java.awt.Color(127, 119, 221));
+        signin.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        signin.setForeground(new java.awt.Color(255, 255, 204));
+        signin.setText("Sign In");
+        signin.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                showpassActionPerformed(evt);
+                signinActionPerformed(evt);
             }
         });
 
-        dark_light.setText("Dark Mode");
-        dark_light.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                dark_lightActionPerformed(evt);
-            }
-        });
+        jLabel8.setFont(new java.awt.Font("Segoe UI Emoji", 0, 13)); // NOI18N
+        jLabel8.setForeground(new java.awt.Color(160, 160, 160));
+        jLabel8.setText("Already have an account?");
 
         javax.swing.GroupLayout rightLayout = new javax.swing.GroupLayout(right);
         right.setLayout(rightLayout);
@@ -249,39 +277,42 @@ public class SignUp extends javax.swing.JFrame {
                                     .addGap(44, 44, 44)
                                     .addComponent(ln, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE))))
                         .addComponent(email)
-                        .addComponent(signup, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(pass)
-                        .addGroup(rightLayout.createSequentialGroup()
-                            .addComponent(jLabel10)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                            .addComponent(agree))
-                        .addGroup(rightLayout.createSequentialGroup()
-                            .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGap(18, 18, 18)
-                            .addComponent(fm, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                            .addComponent(m, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addGap(0, 124, Short.MAX_VALUE))
+                        .addComponent(pass))
+                    .addGroup(rightLayout.createSequentialGroup()
+                        .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(fm, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(m, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(rightLayout.createSequentialGroup()
+                        .addComponent(jLabel14, javax.swing.GroupLayout.PREFERRED_SIZE, 82, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 218, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(signup, javax.swing.GroupLayout.PREFERRED_SIZE, 330, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(rightLayout.createSequentialGroup()
+                        .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 224, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(agree)))
+                .addGap(0, 0, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, rightLayout.createSequentialGroup()
+                .addContainerGap(62, Short.MAX_VALUE)
+                .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(signin)
+                .addGap(148, 148, 148))
             .addGroup(rightLayout.createSequentialGroup()
-                .addGap(102, 102, 102)
+                .addGap(118, 118, 118)
                 .addComponent(jLabel2)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(dark_light)
-                .addGap(21, 21, 21))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         rightLayout.setVerticalGroup(
             rightLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(rightLayout.createSequentialGroup()
+                .addGap(17, 17, 17)
+                .addComponent(jLabel2)
+                .addGap(38, 38, 38)
                 .addGroup(rightLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(rightLayout.createSequentialGroup()
-                        .addGap(37, 37, 37)
-                        .addComponent(jLabel2))
-                    .addGroup(rightLayout.createSequentialGroup()
-                        .addGap(22, 22, 22)
-                        .addComponent(dark_light)))
-                .addGap(18, 18, 18)
-                .addGroup(rightLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel3)
+                    .addComponent(jLabel3, javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(jLabel4))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(rightLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -301,54 +332,42 @@ public class SignUp extends javax.swing.JFrame {
                 .addComponent(pass, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(showpass)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 9, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(rightLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel9)
                     .addComponent(fm)
                     .addComponent(m))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(signup, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(rightLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel14)
+                    .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(rightLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel10)
+                    .addComponent(jLabel10, javax.swing.GroupLayout.DEFAULT_SIZE, 28, Short.MAX_VALUE)
                     .addComponent(agree))
-                .addGap(14, 14, 14))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(signup, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(30, 30, 30)
+                .addGroup(rightLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(signin)
+                    .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(19, 19, 19))
         );
 
         jPanel3.add(right);
-        right.setBounds(410, 0, 490, 470);
-
-        jLabel8.setFont(new java.awt.Font("Segoe UI Emoji", 0, 13)); // NOI18N
-        jLabel8.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel8.setText("Already have an account?");
-        jPanel3.add(jLabel8);
-        jLabel8.setBounds(490, 480, 160, 30);
-
-        signin.setBackground(new java.awt.Color(130, 20, 20));
-        signin.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
-        signin.setForeground(new java.awt.Color(255, 255, 204));
-        signin.setText("Sign In");
-        signin.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                signinActionPerformed(evt);
-            }
-        });
-        jPanel3.add(signin);
-        signin.setBounds(650, 480, 72, 25);
+        right.setBounds(370, 0, 460, 580);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, 902, Short.MAX_VALUE)
-                .addContainerGap())
+                .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, 853, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, 523, Short.MAX_VALUE)
-                .addContainerGap())
+            .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, 587, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
 
         pack();
@@ -385,29 +404,22 @@ public class SignUp extends javax.swing.JFrame {
     }//GEN-LAST:event_agreeActionPerformed
 
     private void signupActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_signupActionPerformed
- 
-      
-             String em = email.getText();
-        String password = pass.getText().trim();
-        String firstname = fn.getText();
-        String lastname = ln.getText();
-        String phoneNo = phone.getText();
-        
-        
-        if(em.isEmpty() || password.isEmpty() || firstname.isEmpty() || lastname.isEmpty() || phoneNo.isEmpty()){
-            
-                 JOptionPane.showMessageDialog(this, "Please fill all the fields");
-            
-        } else if(fn.getText().equalsIgnoreCase("Yara")&&ln.getText().equalsIgnoreCase("Dara")&&
-                email.getText().equals("Admin26@gmail.com")&&
-                phone.getText().equals("770100100")&&pass.getText().equals("Admin123")){
-            
-            MainWindow mw = new MainWindow();
-            mw.setVisible(true);
-            this.dispose();
-        }   else{
-         JOptionPane.showMessageDialog(this, "Incorrect Information");
-        }
+                             
+UserAccount user = new UserAccount();
+
+    user.setFirstName(fn.getText());
+    user.setLastName(ln.getText());
+   user.setUsername(fn.getText().trim());
+    user.setEmail(email.getText());
+    user.setPhone(phone.getText());
+    user.setPassword(pass.getText());
+    user.setSystemRole(jComboBox1.getSelectedItem().toString().toLowerCase());
+
+    if (user.signup()) {
+        Signin s = new Signin();
+        s.setVisible(true);
+        this.dispose();
+    }
         
     }//GEN-LAST:event_signupActionPerformed
 
@@ -422,27 +434,71 @@ public class SignUp extends javax.swing.JFrame {
         
     }//GEN-LAST:event_showpassActionPerformed
 
-    private void dark_lightActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dark_lightActionPerformed
-     
-        
-  if(dark_light.isSelected()){
-            right.setBackground(Color.gray);
-            dark_light.setText("Light Mode ");
-        } else{
-               right.setBackground(Color.white);
-                dark_light.setText("Dark  Mode ");
+  
+    private void addHover(javax.swing.JButton btn) {
+    java.awt.Color normal = btn.getBackground();
+    java.awt.Color hover  = new java.awt.Color(107, 99, 201);
+    java.awt.Color press  = new java.awt.Color(87, 79, 181);
+    btn.addMouseListener(new java.awt.event.MouseAdapter() {
+        public void mouseEntered(java.awt.event.MouseEvent e) {
+            btn.setBackground(hover);
         }
-        
+        public void mouseExited(java.awt.event.MouseEvent e) {
+            btn.setBackground(normal);
+        }
+        public void mousePressed(java.awt.event.MouseEvent e) {
+            btn.setBackground(press);
+        }
+        public void mouseReleased(java.awt.event.MouseEvent e) {
+            btn.setBackground(hover);
+        }
+    });
+}
 
+private void addFocusGlow(javax.swing.JComponent field) {
+    field.addFocusListener(new java.awt.event.FocusAdapter() {
+        public void focusGained(java.awt.event.FocusEvent e) {
+            field.setBorder(javax.swing.BorderFactory.createLineBorder(
+                new java.awt.Color(127, 119, 221), 2));
+        }
+        public void focusLost(java.awt.event.FocusEvent e) {
+            field.setBorder(javax.swing.BorderFactory.createLineBorder(
+                new java.awt.Color(55, 55, 55), 1));
+        }
+    });
+}
 
+private void styleField(javax.swing.JComponent field) {
+    field.setBackground(new java.awt.Color(35, 35, 35));
+    field.setForeground(java.awt.Color.WHITE);
+    if (field instanceof javax.swing.JTextField) {
+        ((javax.swing.JTextField) field).setCaretColor(java.awt.Color.WHITE);
+    }
+    if (field instanceof javax.swing.JPasswordField) {
+        ((javax.swing.JPasswordField) field).setCaretColor(java.awt.Color.WHITE);
+    }
+    field.setBorder(javax.swing.BorderFactory.createLineBorder(
+        new java.awt.Color(55, 55, 55), 1));
+}
 
-
-
-    }//GEN-LAST:event_dark_lightActionPerformed
-
-    /**
-     * @param args the command line arguments
-     */
+private void shakePanel(java.awt.Component comp) {
+    final int originalX = comp.getLocation().x;
+    javax.swing.Timer timer = new javax.swing.Timer(30, null);
+    final int[] count = {0};
+    final int[] direction = {1};
+    timer.addActionListener(e -> {
+        count[0]++;
+        comp.setLocation(comp.getLocation().x + (8 * direction[0]), comp.getLocation().y);
+        direction[0] *= -1;
+        if (count[0] >= 8) {
+            timer.stop();
+            comp.setLocation(originalX, comp.getLocation().y);
+        }
+    });
+    timer.start();
+}
+    
+    
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
@@ -468,9 +524,18 @@ public class SignUp extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
+        
+                try {
+    com.formdev.flatlaf.FlatDarkLaf.setup();
+} catch (Exception e) {
+    System.out.println(e);
+}
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
                 new SignUp().setVisible(true);
+                
+                
+                
             }
         });
     }
@@ -478,16 +543,17 @@ public class SignUp extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JCheckBox agree;
     private javax.swing.ButtonGroup bg;
-    private javax.swing.JToggleButton dark_light;
     private javax.swing.JTextField email;
     private javax.swing.JRadioButton fm;
     private javax.swing.JTextField fn;
+    private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel14;
+    private javax.swing.JLabel jLabel16;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
@@ -497,6 +563,7 @@ public class SignUp extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel3;
+    private javax.swing.JScrollBar jScrollBar1;
     private javax.swing.JPanel left;
     private javax.swing.JTextField ln;
     private javax.swing.JRadioButton m;
